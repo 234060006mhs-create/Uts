@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentiment Analysis UMKM</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+            min-height: 100vh; display: flex; align-items: center; font-family: 'Segoe UI', sans-serif;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px; border: none; box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .btn-custom {
+            background: #667eea; border: none; padding: 12px; font-weight: bold; border-radius: 12px; transition: 0.3s;
+        }
+        .btn-custom:hover { background: #5a67d8; transform: translateY(-2px); }
+        textarea { border-radius: 15px !important; border: 2px solid #eee !important; resize: none; }
+        .result-box { border-radius: 15px; animation: fadeIn 0.5s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card glass-card p-4 shadow">
+                <div class="text-center mb-4">
+                    <h3 class="fw-bold m-0">📊 Analisis Sentimen</h3>
+                    <p class="text-muted small">Marketplace Insight System</p>
+                </div>
+                
+                <form method="POST">
+                    <div class="mb-3">
+                        <textarea name="review" class="form-control" rows="4" placeholder="Masukkan ulasan pembeli..." required>{{ text }}</textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-custom w-100 mb-2 shadow-sm text-white">Analisis Sentimen</button>
+                </form>
+
+                {% if prediction %}
+                <div class="result-box mt-4 p-3 text-center alert alert-{{ status }} border-0 shadow-sm">
+                    <small class="d-block text-uppercase fw-bold mb-1" style="font-size: 0.65rem; letter-spacing: 1px;">Hasil Prediksi AI:</small>
+                    <h5 class="mb-1 fw-bold">{{ prediction }}</h5>
+                    <div class="badge bg-white text-dark fw-normal opacity-75" style="font-size: 0.7rem;">Tingkat Keyakinan: {{ score }}%</div>
+                </div>
+                {% endif %}
+                
+                <div class="text-center mt-4 pt-2 border-top">
+                    <p class="text-muted mb-0" style="font-size: 0.7rem;">UTS Machine Learning © 2026</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
